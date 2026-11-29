@@ -1,0 +1,14 @@
+# Testable hypotheses
+
+| ID | Hypothesis / falsifiable prediction | Minimal test | Status |
+|---|---|---|---|
+| H1 | For a power-of-two length, normalized Sylvester FWHT applied twice returns the original vector within floating-point tolerance and preserves L2 norm. | `TESTS/unit/test_hrge_reference.py::TransformTests` with fixed-seed vectors of sizes 1–128. | Supported for tested synthetic vectors; mathematical domain specified. |
+| H2 | LSB-first packed signs use exactly `ceil(n/8)` payload bytes, round-trip, and yield the scalar dot product when consumed directly from packed bits. | `PackedPlaneTests`, including random lengths 0–99 and partial bytes. | Supported synthetically; Python runtime efficiency untested. |
+| H3 | Two sign planes represent exactly four distinct scalar levels iff `alpha>0` and `0<gamma<1`; encoding exact codebook values and decoding returns them. | Four-state reconstruction and combined dot identity tests. | Supported synthetically; learned/optimal scales and real layer error untested. |
+| H4 | Activation-weighted low rank can reduce `E[|| (W-W_r)x ||^2]` at a given rank compared with unweighted truncation for non-isotropic activation covariance. | Construct a non-isotropic activation covariance, derive the weighted SVD correctly, compare independent direct outputs; later repeat with real calibration activations. | Planned; not implemented. |
+| H5 | The handoff's Gaussian dual-plane reconstruction parameters are Lloyd-Max stationary for a standard normal under the stated symmetric four-level constraint. | Independent Simpson quadrature and centroid/threshold iteration in `MATHEMATICS/verification/gaussian_lloyd_max.py`; regression test. | Numerically reproduced to stated precision under the Gaussian assumption; does not show real residuals are Gaussian or prove network quality. |
+| H6 | Anchor-guided tile ranking predicts actual residual contribution well enough to trade measured bytes for bounded output error. | Compare score ranking vs exact per-tile `R_tile x` over calibration and held-out real activations; include random/fixed/oracle baselines and gate cost. | Unimplemented; entirely unverified. |
+| H7 | A transformed sign-plane cache can reduce total KV allocation while maintaining full attention output accuracy. | Test key+value paths, RoPE ordering, actual head/group layout, full softmax weighted output and allocation bytes. | Unimplemented; key-score identity alone is insufficient. |
+| H8 | A rank-2 rotated two-plane checkpoint can generate from packed bytes, use less disk than dense, and incur no more than +0.20 nats/char held-out NLL on the tiny MLP proxy. | [Local trained-model smoke test](EXPERIMENTS/TINY_LM_SMOKE.md), with rank/rotation ablations and a groupwise INT4 control. | Mechanics and size supported. Quality prediction failed (+0.252 nats/char); INT4 was smaller and more accurate than this candidate. |
+
+No result in this file implies 10B+ feasibility or novelty.

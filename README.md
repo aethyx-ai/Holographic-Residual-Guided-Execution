@@ -50,15 +50,22 @@ The handoff defines a persistent workspace covering planning, research, mathemat
 
 ## Getting started
 
-This repository currently provides the autonomous research and engineering directive. Implementation work should follow the directive in order, beginning with source inventory and the claim-evidence matrix.
+The dependency-free reference can train a tiny character language model, convert its two projection matrices, and generate locally from a standalone packed checkpoint. In the [CPU smoke test](EXPERIMENTS/TINY_LM_SMOKE.md), the rank-2 rotated two-plane version generated successfully and was 68% smaller than dense, but lost more held-out accuracy than conventional INT4. The 2,906-parameter model is a locally trained MLP, not a pretrained transformer or evidence of practical 10B+ inference.
+
+```sh
+python3 -m unittest discover -s TESTS -v
+# Train, pack, score, and generate from an existing local UTF-8 text file:
+sh EXPERIMENTS/prototypes/run_tiny_lm_smoke.sh /usr/share/common-licenses/GPL-3
+```
+
+See [`REPOSITORY_AUDIT.md`](REPOSITORY_AUDIT.md), [`CLAIM_EVIDENCE_MATRIX.md`](CLAIM_EVIDENCE_MATRIX.md), and [`NEXT_ACTION.md`](NEXT_ACTION.md) for evidence and the current step.
 
 The immediate sequence is:
 
-1. Read `PROJECT_ZERO_LIMIT_HRGE_AGENT_HANDOFF.md`.
-2. Inventory supplied artifacts and establish a baseline.
-3. Create `CLAIM_EVIDENCE_MATRIX.md` and `NEXT_ACTION.md`.
-4. Audit the mathematics and prototype implementation.
-5. Add only the smallest executable tests needed to validate or reject the next hypothesis.
+1. Read `PROJECT_ZERO_LIMIT_HRGE_AGENT_HANDOFF.md` and `REPOSITORY_AUDIT.md`.
+2. Run the current dependency-free unit suite: `python3 -m unittest discover -s TESTS -v`.
+3. Review `CLAIM_EVIDENCE_MATRIX.md` and `NEXT_ACTION.md` before extending the reference implementation.
+4. Preserve the distinction between synthetic primitive tests and real-model or physical-device evidence.
 
 ## Success standard
 

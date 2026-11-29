@@ -1,0 +1,155 @@
+{
+  "experiment": "tiny-lm-smoke-001",
+  "source_commit": "1b8678fd3e3f86822eef58f22843b4b8589c6c93",
+  "date_utc": "2026-11-29",
+  "command": "sh EXPERIMENTS/prototypes/run_tiny_lm_smoke.sh /usr/share/common-licenses/GPL-3",
+  "environment": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "6.1.190",
+    "arch": "x86_64",
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "visible_cpus": 2,
+    "python": "CPython 3.12.3"
+  },
+  "smoke_gate_max_nll_delta": 0.2,
+  "rerun_checkpoint_hashes_identical": true,
+  "outputs": {
+    "train": {
+      "corpus_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "train_chars": 30854,
+      "heldout_chars": 3429,
+      "parameters": 2906,
+      "vocab_size": 50,
+      "seed": 701,
+      "steps": 50000,
+      "checkpoint_bytes": 11696,
+      "checkpoint_sha256": "a3b7b1ed8109ad50095300726e1d768c2db1aa0fd1e74a02df992f87fa0c00c2",
+      "init_heldout_nll": 3.9103765872000147,
+      "trained_heldout_nll": 2.4119981253031497
+    },
+    "pack": {
+      "checkpoint_bytes": 3746,
+      "checkpoint_sha256": "fba7f43c9a17ab6fbeb09a06ba878ca7675c458cb4f72550c8fb874953bebbe8",
+      "block": 16,
+      "rank_requested": 2,
+      "rotated": true,
+      "seed": 42
+    },
+    "no-anchor": {
+      "checkpoint_bytes": 2578,
+      "checkpoint_sha256": "040b3efbe33f340bb625a9d6534415050b0eee034f76e151e041d5a9f42add6d",
+      "block": 16,
+      "rank_requested": 0,
+      "rotated": true,
+      "seed": 42
+    },
+    "no-fwht": {
+      "checkpoint_bytes": 3746,
+      "checkpoint_sha256": "2aec9bb838834118bf37de416aa8b9b8979139108567747b7eb9fd86aee903b5",
+      "block": 16,
+      "rank_requested": 2,
+      "rotated": false,
+      "seed": 42
+    },
+    "planes-only": {
+      "checkpoint_bytes": 2578,
+      "checkpoint_sha256": "15da94911ecb4c777361694538423814c32941322eb2e0564a622f168ffaf933",
+      "block": 16,
+      "rank_requested": 0,
+      "rotated": false,
+      "seed": 42
+    },
+    "int4": {
+      "checkpoint_bytes": 3208,
+      "checkpoint_sha256": "fe8be46eee9358565a104aa7e84c80472c491ffa8637894a202ec8b1948d546a",
+      "group": 16
+    },
+    "compare": {
+      "corpus_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "reference": "build/tiny-lm/dense.bin",
+      "parameters": 2906,
+      "checkpoints": [
+        {
+          "path": "build/tiny-lm/dense.bin",
+          "checkpoint_bytes": 11696,
+          "targets": 3421,
+          "unknown_targets": 4,
+          "nll_nats_per_char": 2.4119981253031497,
+          "perplexity": 11.15623043556077,
+          "nll_delta_vs_reference": 0.0,
+          "mean_kl_from_reference": 0.0,
+          "top1_agreement_vs_reference": 1.0
+        },
+        {
+          "path": "build/tiny-lm/packed.bin",
+          "checkpoint_bytes": 3746,
+          "targets": 3421,
+          "unknown_targets": 4,
+          "nll_nats_per_char": 2.6641485578451354,
+          "perplexity": 14.35572127464592,
+          "nll_delta_vs_reference": 0.2521504325419857,
+          "mean_kl_from_reference": 0.2557121804839461,
+          "top1_agreement_vs_reference": 0.7003800058462438
+        },
+        {
+          "path": "build/tiny-lm/no-anchor.bin",
+          "checkpoint_bytes": 2578,
+          "targets": 3421,
+          "unknown_targets": 4,
+          "nll_nats_per_char": 2.639766576417983,
+          "perplexity": 14.00993297728795,
+          "nll_delta_vs_reference": 0.22776845111483318,
+          "mean_kl_from_reference": 0.343636788282649,
+          "top1_agreement_vs_reference": 0.6147325343466823
+        },
+        {
+          "path": "build/tiny-lm/no-fwht.bin",
+          "checkpoint_bytes": 3746,
+          "targets": 3421,
+          "unknown_targets": 4,
+          "nll_nats_per_char": 2.6041063430656823,
+          "perplexity": 13.519138430988818,
+          "nll_delta_vs_reference": 0.19210821776253242,
+          "mean_kl_from_reference": 0.2815009023399916,
+          "top1_agreement_vs_reference": 0.6676410406313943
+        },
+        {
+          "path": "build/tiny-lm/planes-only.bin",
+          "checkpoint_bytes": 2578,
+          "targets": 3421,
+          "unknown_targets": 4,
+          "nll_nats_per_char": 2.6716468845890176,
+          "perplexity": 14.463769748537242,
+          "nll_delta_vs_reference": 0.2596487592858678,
+          "mean_kl_from_reference": 0.3439632745426722,
+          "top1_agreement_vs_reference": 0.6568254896229173
+        },
+        {
+          "path": "build/tiny-lm/int4.bin",
+          "checkpoint_bytes": 3208,
+          "targets": 3421,
+          "unknown_targets": 4,
+          "nll_nats_per_char": 2.4128479915737153,
+          "perplexity": 11.165715769576416,
+          "nll_delta_vs_reference": 0.0008498662705654735,
+          "mean_kl_from_reference": 0.0311920745475396,
+          "top1_agreement_vs_reference": 0.8839520608009354
+        }
+      ]
+    },
+    "dense-generation": {
+      "path": "build/tiny-lm/dense.bin",
+      "prompt": "the license ",
+      "temperature": 0.7,
+      "seed": 313,
+      "completion": "to thas ther nne the hiqut fhat wot that the thiig perditating the this the deqm"
+    },
+    "packed-generation": {
+      "path": "checkpoint.bin",
+      "prompt": "the license ",
+      "temperature": 0.7,
+      "seed": 313,
+      "completion": "to thacentire thard mirt tharenaty are the thirpered a to the the thawichiti sor"
+    }
+  }
+}
